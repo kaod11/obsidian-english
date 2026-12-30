@@ -2,6 +2,12 @@
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
 
+# Obsidian 本机设置（随使用自动改动，含图表/命令面板等记录，不跨端同步）
+.obsidian/graph.json
+.obsidian/app.json
+.obsidian/appearance.json
+.obsidian/command-palette.json
+
 # Obsidian Git 插件的本地配置（含 secret 引用，换设备无意义，不应进仓库）
 .obsidian/plugins/obsidian-git/data.json
 
