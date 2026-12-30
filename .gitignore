@@ -1,15 +1,6 @@
-# Obsidian：设备/会话级文件，提交后会跨端冲突
-.obsidian/workspace.json
-.obsidian/workspace-mobile.json
-
-# Obsidian 本机设置（随使用自动改动，含图表/命令面板等记录，不跨端同步）
-.obsidian/graph.json
-.obsidian/app.json
-.obsidian/appearance.json
-.obsidian/command-palette.json
-
-# Obsidian Git 插件的本地配置（含 secret 引用，换设备无意义，不应进仓库）
-.obsidian/plugins/obsidian-git/data.json
+# Obsidian 本机配置：插件安装、界面布局、图表设置等，都会随使用自动改动
+# 不同设备/每次打开都可能产生差异，进仓库只会造成冲突，统一忽略
+.obsidian/
 
 # Obsidian 回收站
 .trash/

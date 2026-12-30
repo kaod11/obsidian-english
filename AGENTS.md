@@ -16,7 +16,7 @@ Obsidian vault，专门管理英语**易混词**（形近、义近、音近同�
 | `03_模板/` | `混淆簇模板.md`、`词条模板.md`、`暂存词条模板.md` | 占位链接是示例，**不参与链接检查** |
 | `04_暂存区/` | 待归类的新词，每词一篇 | 还没配上形近 / 义近 / 同源伙伴的词放这里；`暂存区说明.md` 是规则页 |
 | `scripts/check_vault.py` | 全库体检脚本 | 断链、frontmatter、缺失字段 |
-| `.obsidian/` | Obsidian 与插件配置 | `workspace*.json`、`graph.json`、`app.json`、`appearance.json`、`command-palette.json`、`obsidian-git/data.json` 已被忽略，勿提交 |
+| `.obsidian/` | Obsidian 与插件配置 | **整个目录已忽略、不入库**（本机配置，随使用自动变化，跨设备只会冲突）。新设备需自行安装 Git 插件并填 Identity |
 
 ## 命名与属性约定
 
@@ -111,7 +111,7 @@ git push origin origin   # 注意：远程默认分支名就是 origin（既有�
 
 - 不删除、不整段改写用户已有的正文，除非用户明确要求；重命名文件前先全库查 `[[链接]]` 并同步更新。
 - 不把 token、邮箱、本机绝对路径写进任何受版本控制的文件。
-- 不提交 `.gitignore` 已忽略的文件（`.trash/`、`.obsidian/workspace*.json`、`.obsidian/graph.json`、`.obsidian/app.json`、`.obsidian/appearance.json`、`.obsidian/command-palette.json`、`obsidian-git/data.json`）。
+- 不提交 `.gitignore` 已忽略的文件（`.trash/`、`.obsidian/` 整个目录）。
 - 大附件（音频、PDF）先问用户再入库；移动端 clone 有内存限制，仓库尽量保持纯文本、轻量。
 - 测试句里若暴露了用户真实写错的句子，属于**期望保留**的内容，不要为了「好看」删掉。
 
