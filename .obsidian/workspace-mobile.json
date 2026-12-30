@@ -4,17 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "daf953446130fbb3",
+        "id": "63e6f9e95361cd68",
         "type": "tabs",
         "children": [
           {
-            "id": "6ba9a24650235228",
+            "id": "eeb4a1a38b41b19d",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "关系图谱"
+              "type": "markdown",
+              "state": {
+                "file": "2026-12-30-11-53-20-857/易混词示例库/00_入口/开始这里.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "开始这里"
             }
           }
         ],
@@ -168,11 +175,11 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "6ba9a24650235228",
+  "active": "eeb4a1a38b41b19d",
   "lastOpenFiles": [
-    "未命名.canvas",
-    "未命名.base",
     "2026-12-30-11-53-20-857/易混词示例库/00_入口/开始这里.md",
+    "未命名.base",
+    "未命名.canvas",
     "2026-12-30.md",
     "2026-12-30-11-53-20-857/易混词示例库/01_易混词簇/principal vs principle.md",
     "2026-12-30-11-53-20-857/易混词示例库/00_入口/收集箱.md",
