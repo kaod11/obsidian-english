@@ -32,7 +32,7 @@ Obsidian vault，专门管理英语**易混词**（形近、义近、音近同�
 | `words` | 簇内词条的双链列表 |
 | `status` | `复习中` / `已掌握` / `待补充` |
 | `lapses` | 累计错误次数，再错一次 +1 |
-| `last_lapse` | 最近一次出错的日期，`YYYY-MM-DD` |
+| `last_lapse` | 最近一次出错的日期，`YYYY-MM-DD`；`lapses` 为 0 时可留空 |
 | `last_review` | 最近一次复习日期，`YYYY-MM-DD` |
 
 **词条笔记 frontmatter**

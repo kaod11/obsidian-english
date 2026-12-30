@@ -147,7 +147,16 @@ def main():
 
         required = CLUSTER_REQ if is_cluster else WORD_REQ if is_word else []
         for key in required:
-            if key not in fm or fm[key] in (None, ""):
+            if key not in fm:
+                errors.append("%s: 缺少属性 %s" % (relpath, key))
+            elif fm[key] in (None, ""):
+                # lapses 为 0 时，last_lapse 允许为空（从未错过）
+                if key == "last_lapse":
+                    try:
+                        if int(fm.get("lapses") or 0) == 0:
+                            continue
+                    except (TypeError, ValueError):
+                        pass
                 errors.append("%s: 缺少属性 %s" % (relpath, key))
 
         kinds = fm.get("kind") or []
