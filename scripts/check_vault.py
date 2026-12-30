@@ -4,7 +4,8 @@
 
 用法：python3 scripts/check_vault.py
 
-检查：frontmatter YAML 合法性、必需字段、断链 [[ ]]、重复文件名、簇与词条双向引用。
+检查：frontmatter YAML 合法性、必需字段、断链 [[ ]]、重复文件名、簇与词条双向引用、
+04_暂存区 待归类词条的字段完整性。
 发现错误时退出码为 1，便于在提交前拦截。
 """
 import os
@@ -17,6 +18,7 @@ SKIP_LINK_DIRS = {"03_模板"}
 
 CLUSTER_REQ = ["type", "kind", "words", "status", "lapses", "last_lapse", "last_review"]
 WORD_REQ = ["type", "word", "pos", "kind", "cluster", "confuses_with", "lapses"]
+STAGING_REQ = ["type", "word", "pos", "added", "status", "gloss"]
 VALID_KINDS = {"形近", "义近", "音近同源"}
 
 try:
@@ -113,7 +115,7 @@ def main():
 
     stem_set = set(md_by_stem)
 
-    clusters, words = {}, {}
+    clusters, words, staging = {}, {}, {}
     for path in files:
         text = open(path, encoding="utf-8").read()
         relpath = rel(path)
@@ -126,26 +128,35 @@ def main():
                     errors.append("%s: 断链 [[%s]]" % (relpath, target))
 
         # 根目录说明文档（AGENTS.md 等）只查断链，不要求 frontmatter
-        if relpath.split("/")[0][:3] not in ("00_", "01_", "02_", "03_"):
+        if relpath.split("/")[0][:3] not in ("00_", "01_", "02_", "03_", "04_"):
             continue
 
         fm, fm_error = load_frontmatter(text)
         if fm_error:
             errors.append("%s: %s" % (relpath, fm_error))
             continue
+
+        is_cluster = relpath.startswith("01_")
+        is_word = relpath.startswith("02_")
+        is_staging = relpath.startswith("04_")
+
+        if is_staging and fm.get("type") == "说明":
+            continue  # 暂存区的说明文档，不参与词条检查
         if relpath.startswith("01_"):
             clusters[path] = fm
         elif relpath.startswith("02_"):
             words[path] = fm
+        elif is_staging:
+            staging[path] = fm
 
-        is_cluster = relpath.startswith("01_")
-        is_word = relpath.startswith("02_")
         if is_cluster and fm.get("type") != "混淆簇":
             errors.append("%s: type 应为 混淆簇，实际 %r" % (relpath, fm.get("type")))
         if is_word and fm.get("type") != "词条":
             errors.append("%s: type 应为 词条，实际 %r" % (relpath, fm.get("type")))
+        if is_staging and fm.get("type") != "暂存词条":
+            errors.append("%s: type 应为 暂存词条，实际 %r" % (relpath, fm.get("type")))
 
-        required = CLUSTER_REQ if is_cluster else WORD_REQ if is_word else []
+        required = CLUSTER_REQ if is_cluster else WORD_REQ if is_word else STAGING_REQ if is_staging else []
         for key in required:
             if key not in fm:
                 errors.append("%s: 缺少属性 %s" % (relpath, key))
@@ -195,7 +206,7 @@ def main():
 
     # 输出
     print("易混词库体检 · %s" % ROOT)
-    print("混淆簇: %d 篇 · 词条: %d 篇" % (len(clusters), len(words)))
+    print("混淆簇: %d 篇 · 词条: %d 篇 · 暂存区待归类: %d 篇" % (len(clusters), len(words), len(staging)))
     print("错误: %d · 警告: %d" % (len(errors), len(warnings)))
     if errors:
         print("\n[错误]")
