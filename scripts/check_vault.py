@@ -116,6 +116,7 @@ def main():
     stem_set = set(md_by_stem)
 
     clusters, words, staging = {}, {}, {}
+    word_owners = {}  # 小写单词 -> [文件路径]，用于检测同一词重复出现
     for path in files:
         text = open(path, encoding="utf-8").read()
         relpath = rel(path)
@@ -175,6 +176,18 @@ def main():
         for k in kinds:
             if k and str(k) not in VALID_KINDS:
                 errors.append("%s: kind 非法 %r（允许: %s）" % (relpath, k, "/".join(sorted(VALID_KINDS))))
+
+        if is_word or is_staging:
+            word_value = str(fm.get("word") or "").strip()
+            if word_value:
+                word_owners.setdefault(word_value.casefold(), []).append(relpath)
+                stem = os.path.splitext(os.path.basename(path))[0]
+                if stem.casefold() != word_value.casefold():
+                    warnings.append("%s: 文件名与 word 字段 %r 不一致" % (relpath, word_value))
+
+    for word, paths in sorted(word_owners.items()):
+        if len(paths) > 1:
+            errors.append("单词 %s 重复出现（同一词只能有一篇）: %s" % (word, ", ".join(paths)))
 
     word_stems = {os.path.splitext(os.path.basename(p))[0].casefold() for p in words}
     cluster_stems = {os.path.splitext(os.path.basename(p))[0].casefold() for p in clusters}
